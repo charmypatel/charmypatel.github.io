@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================
+  HOW TO CUSTOMIZE THIS PORTFOLIO
+  Search for "EDIT" to find every spot where you can swap in
+  your own information (name, text, links, email, colors).
+  ==========================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- EDIT: page title shown in the browser tab -->
+<title>Maya Okafor — Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* EDIT: brand colors. Change --accent for your main color; --t1, --t2, --t3 are soft tints used on cards. */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --ink:#0b1f3a; --muted:#46597a; --line:#d6e0f0;
+  --accent:#1d4ed8; --on-accent:#ffffff; --good:#1fa971;
+  --t1:#dbe8ff; --t2:#d5f0fa; --t3:#e6e6ff;
+  --peach:#eaf2ff; --foot-hi:#bfe3ff;
+  --shadow:0 1px 2px rgba(15,20,25,.05),0 18px 40px -20px rgba(15,20,25,.18);
+  /* EDIT: fonts. Swap the names here and in the Google Fonts link above. */
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Figtree","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+/* DARK MODE colors. These replace the light colors above while the switch in the top bar is turned on.
+   EDIT: change any of these to restyle dark mode (--accent is the main color, --bg the page background). All pairs meet WCAG AA contrast. */
+:root:has(#theme-toggle:checked){
+  --bg:#0a1220; --surface:#101b30; --ink:#e6eeff; --muted:#a3b4d4; --line:#263653;
+  --accent:#7aa8ff; --on-accent:#04122b;
+  --t1:#172a4d; --t2:#0f3347; --t3:#1f2a55; --peach:#1a2b4a; --foot-hi:#0b2a6b;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+body{transition:background .3s,color .3s}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.6}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:-.025em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px);overflow-x:clip}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.bar b{font-family:var(--display);font-size:1.15rem;letter-spacing:-.02em}
+.bar nav{display:flex;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.bar nav a{text-decoration:none;font-weight:500;font-size:.93rem;padding:8px 16px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s}
+.bar nav a:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{padding:clamp(48px,10vw,120px) 0 clamp(44px,8vw,96px)}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:.92rem;font-weight:500;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 22%,transparent)}
+.hero h1{font-size:clamp(2rem,5vw,4.2rem);font-weight:700;max-width:22ch;margin-top:28px;letter-spacing:-.035em;line-height:1.05}
+.hero p.lede{margin-top:28px;max-width:40ch;font-size:clamp(1.1rem,2vw,1.3rem);color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.cta{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px var(--accent)}
+.cta.resume{background:#7dd3fc;color:#0b1f3a}
+.cta.resume:hover{box-shadow:0 12px 24px -10px #38a9d9}
+
+/* section heads */
+section{padding:clamp(44px,7vw,88px) 0}
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:38px;flex-wrap:wrap}
+.head h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:700}
+.head p{color:var(--muted);max-width:42ch}
+
+/* about */
+.about{display:grid;grid-template-columns:300px 1fr;gap:clamp(30px,6vw,72px);align-items:start}
+.side{position:sticky;top:20px}
+/* camera illustration */
+.dispenser{position:relative;width:min(100%,290px);view-timeline:--dispense block}
+/* digital illustration of the camera (inline SVG) */
+.camera{position:relative;z-index:2}
+.glow{opacity:0}
+.camera svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 22px 18px rgba(15,20,25,.35))}
+@keyframes glow{0%{opacity:0}6%,14%{opacity:.85}26%,100%{opacity:0}}
+/* the lens flashes as the visitor scrolls here (scroll-driven animation) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .glow{animation:glow linear both;animation-timeline:--dispense;animation-range:entry 22% cover 42%}
+  }
+}
+.stickers{margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.stickers li{list-style:none;font-weight:500;font-size:.92rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line)}
+.stickers li:nth-child(1){background:var(--peach);transform:rotate(-2deg)}
+.stickers li:nth-child(2){background:var(--t1);transform:rotate(1.5deg)}
+.stickers li:nth-child(3){background:var(--t2);transform:rotate(-1deg)}
+.story p{font-size:1.2rem;max-width:58ch}
+.story p+p{margin-top:16px;color:var(--muted)}
+.off{margin-top:38px}
+.off h3{font-size:1.2rem;margin-bottom:14px}
+.off ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
+.off li{list-style:none;border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:500;transition:transform .2s,background .2s}
+.off li:hover{transform:translateY(-3px) rotate(-1.5deg);background:var(--peach)}
+
+/* projects */
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:230px 1fr;box-shadow:var(--shadow);overflow:hidden}
+.proj+.proj{margin-top:28px}
+.proj aside{padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.proj:nth-of-type(1) aside{background:var(--t1)}
+.proj:nth-of-type(2) aside{background:var(--t2)}
+.proj:nth-of-type(3) aside{background:var(--t3)}
+.proj:nth-of-type(4) aside{background:var(--peach)}
+.proj:nth-of-type(5) aside{background:var(--t1)}
+.proj:nth-of-type(6) aside{background:var(--t2)}
+.proj[hidden]{display:none}
+.proj aside b.word{font-size:2.1rem}
+.proj.noaside{grid-template-columns:1fr}
+.proj aside b{font-family:var(--display);font-size:2.7rem;line-height:1;letter-spacing:-.04em}
+.proj aside span{font-size:.95rem;color:var(--muted)}
+.proj .body{padding:30px clamp(20px,3vw,38px)}
+.proj h3{font-size:1.65rem;margin-bottom:6px}
+.proj .role{color:var(--muted);margin-bottom:22px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols h4{margin:0 0 4px;font-size:1.02rem}
+.cols p{font-size:.97rem;color:var(--muted);line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0}
+.tags li{list-style:none;font-size:.85rem;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+
+/* recommendations: CSS-only filter (radio buttons + pills) */
+.filter{position:absolute;opacity:0;pointer-events:none}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.pills label{cursor:pointer;font-weight:500;font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 18px;transition:background .15s,color .15s,border-color .15s}
+.pills label:hover{border-color:var(--ink)}
+#f-all:checked~.pills [for="f-all"],
+#f-mgr:checked~.pills [for="f-mgr"],
+#f-team:checked~.pills [for="f-team"],
+#f-stake:checked~.pills [for="f-stake"],
+#f-mentor:checked~.pills [for="f-mentor"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#f-all:focus-visible~.pills [for="f-all"],
+#f-mgr:focus-visible~.pills [for="f-mgr"],
+#f-team:focus-visible~.pills [for="f-team"],
+#f-stake:focus-visible~.pills [for="f-stake"],
+#f-mentor:focus-visible~.pills [for="f-mentor"]{outline:3px solid var(--accent);outline-offset:3px}
+#f-mgr:checked~.wall .note:not(.mgr),
+#f-team:checked~.wall .note:not(.team),
+#f-stake:checked~.wall .note:not(.stake),
+#f-mentor:checked~.wall .note:not(.mentor){display:none}
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;--card-h:340px}
+@media (max-width:700px){.wall{grid-template-columns:1fr;--card-h:330px}}
+/* every recommendation card is the same height (--card-h above). Long text scrolls inside its card; short quotes are centered and set larger. */
+.note{display:flex;flex-direction:column;height:var(--card-h);margin:0;padding:18px 22px 20px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);animation:rise .35s ease both}
+.note::before{content:"\201C";flex:none;height:30px;font-family:var(--display);font-weight:700;font-size:3.3rem;line-height:.9;color:var(--accent)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.note blockquote{flex:1;min-height:0;margin:0;display:flex;flex-direction:column;overflow-y:auto;padding-right:6px;font-size:.94rem;line-height:1.5;scrollbar-width:thin;scrollbar-color:var(--t3) transparent;background:linear-gradient(var(--surface) 30%,transparent) top/100% 26px no-repeat local,linear-gradient(transparent,var(--surface) 70%) bottom/100% 26px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(11,31,58,.16),transparent) top/100% 9px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(11,31,58,.16),transparent) bottom/100% 9px no-repeat scroll}
+.note blockquote p{margin:0}
+.note blockquote p+p{margin-top:.75em}
+.note blockquote p:first-child{margin-top:auto}
+.note blockquote p:last-child{margin-bottom:auto}
+.note blockquote:not(:has(p + p)){font-family:var(--display);font-weight:500;font-size:1.2rem;line-height:1.38;letter-spacing:-.01em}
+.note figcaption{flex:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem;line-height:1.3;color:var(--muted)}
+.note figcaption b{display:block;font-family:var(--display);font-size:1.02rem;color:var(--ink)}
+
+/* ===== TO REMOVE THE IMAGE CAROUSELS FROM THE PAGE, DO BOTH STEPS =====
+   STEP 1 (this CSS): delete everything from the "project image carousels" comment just below this note, down to and including the line
+          that says "END OF IMAGE CAROUSEL CSS" (the line right before the "footer" comment).
+   STEP 2 (the HTML): in the Projects section further down, delete the 6 carousels. Each one starts with a "TO REMOVE THIS IMAGE CAROUSEL"
+          comment and ends with a comment that says "END OF CAROUSEL". Your project text and skill tags stay exactly as they are.
+   Nothing else on the page depends on the carousels. ===== */
+
+/* project image carousels: they play automatically (CSS only). Hovering pauses them; clicking a dot or arrow takes over. Set up for 2 to 5 images. */
+/* EDIT: HOW LONG EACH IMAGE SHOWS. Change the number in "--t:4s" on the next line. 4s means each image stays for 4 seconds before the next one fades in.
+   For example --t:6s = 6 seconds per image, --t:3s = 3 seconds per image. This one number controls every carousel on the page. */
+.car{position:relative;max-width:520px;margin-top:24px;--t:4s}
+.cr{position:absolute;opacity:0;pointer-events:none}
+.viewport{overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.track{display:grid}
+.slide{grid-area:1/1;position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .5s}
+/* every picture fills the same 16:9 frame and is cropped to fit (object-fit:cover), so different upload sizes all look identical */
+.slide img,.ph{display:block;width:100%;height:100%;object-fit:cover}
+.pic{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+.ph{position:relative;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:.9rem;font-weight:500;background:repeating-linear-gradient(135deg,var(--t1) 0 14px,var(--surface) 14px 28px)}
+.proj:nth-of-type(2) .ph{background:repeating-linear-gradient(135deg,var(--t2) 0 14px,var(--surface) 14px 28px)}
+.proj:nth-of-type(3) .ph{background:repeating-linear-gradient(135deg,var(--t3) 0 14px,var(--surface) 14px 28px)}
+.proj:nth-of-type(4) .ph{background:repeating-linear-gradient(135deg,var(--peach) 0 14px,var(--surface) 14px 28px)}
+.proj:nth-of-type(5) .ph{background:repeating-linear-gradient(135deg,var(--t1) 0 14px,var(--surface) 14px 28px)}
+.proj:nth-of-type(6) .ph{background:repeating-linear-gradient(135deg,var(--t2) 0 14px,var(--surface) 14px 28px)}
+.slide figcaption{position:absolute;left:12px;bottom:10px;background:color-mix(in srgb,var(--surface) 94%,transparent);border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:500}
+.prev,.next{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 12px -4px rgba(9,30,66,.3);display:grid;place-items:center;cursor:pointer;font-size:1.3rem;line-height:1;user-select:none;opacity:0;pointer-events:none;transition:opacity .3s,background .15s,color .15s}
+.prev{left:10px}
+.next{right:10px}
+.prev:hover,.next:hover{background:var(--ink);color:var(--bg)}
+.dots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.d{position:relative;width:9px;height:9px;border-radius:50%;background:#cfd4dc;cursor:pointer;transition:background .2s,transform .2s}
+.d::after{content:"";position:absolute;inset:-8px}
+.auto:checked~.viewport .slide:nth-child(1){opacity:1}
+.slide:nth-child(1){--d:calc(var(--t,4s) * 0 - var(--t,4s) * .15)}
+.slide:nth-child(2){--d:calc(var(--t,4s) * 1 - var(--t,4s) * .15)}
+.slide:nth-child(3){--d:calc(var(--t,4s) * 2 - var(--t,4s) * .15)}
+.slide:nth-child(4){--d:calc(var(--t,4s) * 3 - var(--t,4s) * .15)}
+.slide:nth-child(5){--d:calc(var(--t,4s) * 4 - var(--t,4s) * .15)}
+.d:nth-child(1){--dd:calc(var(--t,4s) * 0)}
+.d:nth-child(2){--dd:calc(var(--t,4s) * 1)}
+.d:nth-child(3){--dd:calc(var(--t,4s) * 2)}
+.d:nth-child(4){--dd:calc(var(--t,4s) * 3)}
+.d:nth-child(5){--dd:calc(var(--t,4s) * 4)}
+/* automatic play: each image shows for the time set by --t above (4 seconds to start with), with a soft cross-fade */
+@keyframes fade2{0%{opacity:0}7.50%,50.00%{opacity:1}57.50%,100%{opacity:0}}
+@keyframes dot2{0%,50.00%{background:var(--accent);transform:scale(1.35)}50.01%,100%{background:#cfd4dc;transform:scale(1)}}
+.car.n2 .auto:checked~.viewport .slide{animation:fade2 calc(var(--t,4s) * 2) linear var(--d,0s) infinite both}
+.car.n2 .auto:checked~.dots .d{animation:dot2 calc(var(--t,4s) * 2) linear var(--dd,0s) infinite}
+@keyframes fade3{0%{opacity:0}5.00%,33.33%{opacity:1}38.33%,100%{opacity:0}}
+@keyframes dot3{0%,33.33%{background:var(--accent);transform:scale(1.35)}33.34%,100%{background:#cfd4dc;transform:scale(1)}}
+.car.n3 .auto:checked~.viewport .slide{animation:fade3 calc(var(--t,4s) * 3) linear var(--d,0s) infinite both}
+.car.n3 .auto:checked~.dots .d{animation:dot3 calc(var(--t,4s) * 3) linear var(--dd,0s) infinite}
+@keyframes fade4{0%{opacity:0}3.75%,25.00%{opacity:1}28.75%,100%{opacity:0}}
+@keyframes dot4{0%,25.00%{background:var(--accent);transform:scale(1.35)}25.01%,100%{background:#cfd4dc;transform:scale(1)}}
+.car.n4 .auto:checked~.viewport .slide{animation:fade4 calc(var(--t,4s) * 4) linear var(--d,0s) infinite both}
+.car.n4 .auto:checked~.dots .d{animation:dot4 calc(var(--t,4s) * 4) linear var(--dd,0s) infinite}
+@keyframes fade5{0%{opacity:0}3.00%,20.00%{opacity:1}23.00%,100%{opacity:0}}
+@keyframes dot5{0%,20.00%{background:var(--accent);transform:scale(1.35)}20.01%,100%{background:#cfd4dc;transform:scale(1)}}
+.car.n5 .auto:checked~.viewport .slide{animation:fade5 calc(var(--t,4s) * 5) linear var(--d,0s) infinite both}
+.car.n5 .auto:checked~.dots .d{animation:dot5 calc(var(--t,4s) * 5) linear var(--dd,0s) infinite}
+.car:hover .auto:checked~.viewport .slide,.car:hover .auto:checked~.dots .d{animation-play-state:paused}
+/* manual mode: shows the image you picked, with arrows */
+.cr.s1:checked~.viewport .slide:nth-child(1),
+.cr.s2:checked~.viewport .slide:nth-child(2),
+.cr.s3:checked~.viewport .slide:nth-child(3),
+.cr.s4:checked~.viewport .slide:nth-child(4),
+.cr.s5:checked~.viewport .slide:nth-child(5){opacity:1}
+.cr.s1:checked~.viewport .slide:nth-child(1) :is(.prev,.next),
+.cr.s2:checked~.viewport .slide:nth-child(2) :is(.prev,.next),
+.cr.s3:checked~.viewport .slide:nth-child(3) :is(.prev,.next),
+.cr.s4:checked~.viewport .slide:nth-child(4) :is(.prev,.next),
+.cr.s5:checked~.viewport .slide:nth-child(5) :is(.prev,.next){opacity:1;pointer-events:auto}
+.cr.s1:checked~.dots .d:nth-child(1),
+.cr.s2:checked~.dots .d:nth-child(2),
+.cr.s3:checked~.dots .d:nth-child(3),
+.cr.s4:checked~.dots .d:nth-child(4),
+.cr.s5:checked~.dots .d:nth-child(5){background:var(--accent);transform:scale(1.35)}
+.cr.s1:focus-visible~.dots .d:nth-child(1),
+.cr.s2:focus-visible~.dots .d:nth-child(2),
+.cr.s3:focus-visible~.dots .d:nth-child(3),
+.cr.s4:focus-visible~.dots .d:nth-child(4),
+.cr.s5:focus-visible~.dots .d:nth-child(5){outline:2px solid var(--accent);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.car .auto:checked~.viewport .slide,.car .auto:checked~.dots .d{animation:none}.slide,.d,.prev,.next{transition:none}}
+
+/* END OF IMAGE CAROUSEL CSS (when removing the carousels, delete up to and including this line) */
+
+/* footer */
+footer{padding:40px 0 40px}
+.end{background:var(--accent);color:var(--on-accent);border-radius:20px;overflow:hidden}
+.end-top{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap;padding:20px clamp(18px,3.5vw,28px) 14px}
+.end-head{margin:0;max-width:30ch;font-size:clamp(1.2rem,2.2vw,1.5rem);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.end-sub{margin:4px 0 0;max-width:52ch;font-size:.92rem;line-height:1.4;opacity:.9}
+.end .btn{padding:9px 16px;font-size:.92rem}
+/* slim timeline: Now, Next, Later */
+.roadmap{list-style:none;margin:0;padding:11px clamp(18px,3.5vw,28px);display:flex;align-items:center;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);font-size:.88rem}
+.roadmap li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.roadmap li:not(:last-child){flex:1}
+.roadmap li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:2px solid color-mix(in srgb,currentColor 70%,transparent)}
+.roadmap .rm-now::before{background:currentColor;border-color:currentColor}
+.roadmap .rm-next::before{background:var(--foot-hi);border-color:var(--foot-hi)}
+.roadmap li:not(:last-child)::after{content:"";flex:1;min-width:16px;margin:0 14px;border-top:2px dotted color-mix(in srgb,currentColor 40%,transparent)}
+.roadmap b{color:var(--foot-hi);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:999px;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-3px)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn.mail{background:#7dd3fc;color:#0b1f3a}
+.btn.soc{border:2px solid color-mix(in srgb,currentColor 60%,transparent);color:inherit}
+.btn.soc:hover{background:var(--on-accent);color:var(--accent)}
+@media (max-width:760px){
+  .roadmap{flex-wrap:wrap;gap:6px 18px}
+  .roadmap li,.roadmap li:not(:last-child){flex:none;white-space:normal}
+  .roadmap li:not(:last-child)::after{display:none}
+}
+
+/* dark mode switch (CSS only, no JavaScript): the checkbox is hidden and the round label is the switch. It resets to light when the page is reloaded. */
+.bar-right{display:flex;align-items:center;gap:10px}
+.theme-input{position:absolute;opacity:0;pointer-events:none}
+.theme{position:relative;flex:none;width:64px;height:36px;border-radius:999px;background:var(--surface);border:1px solid var(--line);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:.85rem;line-height:1;user-select:none}
+.theme::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:var(--accent);opacity:.9;transition:transform .25s}
+.theme span{position:relative;z-index:1}
+:root:has(#theme-toggle:checked) .theme::after{transform:translateX(28px)}
+:root:has(#theme-toggle:focus-visible) .theme{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:560px){.bar-right{flex-wrap:wrap;justify-content:center}}
+
+/* around the internet: a little "desktop" scene. The line under the heading is a sticky note; the two Medium articles are browser windows. */
+.head.stack{display:block}
+.desk{display:grid;grid-template-columns:260px minmax(0,1fr);gap:34px;align-items:start;padding:clamp(20px,3.5vw,36px);border-radius:28px;background:linear-gradient(135deg,var(--t3),var(--t2))}
+.sticky{position:relative;background:var(--t1);border-radius:6px 6px 22px 6px;padding:28px 22px 20px;transform:rotate(-2.5deg);box-shadow:0 14px 24px -12px rgba(11,31,58,.4);font-family:"Caveat","Segoe Script","Bradley Hand",cursive;color:var(--ink)}
+.sticky::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,255,255,.6);transform:rotate(3deg)}
+.sticky p{margin:0;font-size:1.55rem;line-height:1.2;font-weight:700}
+.sticky .psst{display:block;margin-top:14px;font-size:1.25rem;font-weight:700;color:var(--accent)}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:start}
+.post{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 22px 34px -16px rgba(11,31,58,.4);transition:transform .25s,box-shadow .25s}
+.post:nth-child(1){transform:rotate(-1.2deg)}
+.post:nth-child(2){margin-top:46px;transform:rotate(1deg)}
+.post:hover{transform:rotate(0) translateY(-6px)}
+.post[hidden]{display:none}
+.chrome{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--t3);border-bottom:1px solid var(--line)}
+.chrome i{flex:none;width:10px;height:10px;border-radius:50%;background:#93c5fd}
+.chrome i:nth-child(2){background:#60a5fa}
+.chrome i:nth-child(3){background:#3b82f6}
+.chrome span{flex:1;min-width:0;margin-left:8px;background:var(--surface);border-radius:999px;padding:3px 12px;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb{display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;color:var(--muted);font-weight:500;font-size:.9rem;text-align:center;background:repeating-linear-gradient(135deg,var(--t1) 0 14px,var(--surface) 14px 28px)}
+.post:nth-child(2) .thumb{background:repeating-linear-gradient(135deg,var(--t2) 0 14px,var(--surface) 14px 28px)}
+.thumb span{padding:16px}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.post-body{display:flex;flex-direction:column;gap:8px;flex:1;padding:20px 22px 22px}
+.post-body p{margin:0}
+.meta{font-size:.8rem;font-weight:700;color:var(--accent)}
+.post h3{font-size:1.3rem;line-height:1.2}
+.post-body p:not(.meta){color:var(--muted);font-size:.98rem}
+.more{margin-top:auto;padding-top:10px;font-weight:700;color:var(--accent)}
+@media (max-width:900px){.desk{grid-template-columns:1fr}.sticky{max-width:340px}}
+@media (max-width:700px){.posts{grid-template-columns:1fr}.post:nth-child(2){margin-top:0}}
+@media (prefers-reduced-motion:reduce){.post{transition:none}}
+
+/* "Around the internet" heading typed out as the visitor scrolls to it (current Chrome, Edge, Safari; other browsers just show the finished heading). The | cursor at the end blinks. */
+.typed{position:relative;display:inline-block}
+.head .typed{font-size:clamp(1.4rem,6.4vw,3.1rem)}
+.typed-text{display:inline-block;white-space:nowrap}
+.caret{position:absolute;top:12%;bottom:12%;left:calc(100% + 4px);width:3px;border-radius:2px;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes caretmove{from{left:0}to{left:calc(100% + 4px)}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .typed{view-timeline:--head block}
+    .typed-text{animation:write steps(21,end) both;animation-timeline:--head;animation-range:entry 15% cover 36%}
+    .caret{animation-name:caretmove,blink;animation-duration:auto,1s;animation-timing-function:steps(21,end),steps(1);animation-iteration-count:1,infinite;animation-fill-mode:both,none;animation-timeline:--head,auto;animation-range:entry 15% cover 36%,normal}
+  }
+}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+
+@media (max-width:860px){
+  .about,.proj{grid-template-columns:1fr}
+  .side{position:static;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center}
+  .stickers{margin:0}
+  .proj aside{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .cols{grid-template-columns:1fr}
+  .bar nav a{padding:8px 11px}
+  .bar b{display:none}
+  .bar{justify-content:center}
+}
+@media (max-width:560px){
+  .side{grid-template-columns:1fr;gap:26px;justify-items:center}
+  .stickers{justify-content:center}
+  .bar{padding:14px 0}
+  .bar nav a{font-size:.85rem;padding:8px 10px}
+  .hero{padding-top:36px}
+  .proj aside b{font-size:2.2rem}
+  .proj .body{padding:22px 18px}
+  .note{padding:22px 20px 18px}
+  .links .btn{flex:1 1 140px;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .note,.cta,.pills label,.bar nav a,.btn{animation:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="bar">
+    <!-- EDIT: your name (top left; hidden on small phones) -->
+    <b>Maya Okafor</b>
+    <div class="bar-right">
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#kind-words">Recommendations</a>
+    </nav>
+    <!-- EDIT (optional): DARK MODE SWITCH. The hidden checkbox and the round label work together with no JavaScript. To remove the switch, delete these two lines
+         and the "DARK MODE colors" block near the top of the CSS. -->
+    <input type="checkbox" id="theme-toggle" class="theme-input" aria-label="Dark mode">
+    <label class="theme" for="theme-toggle" title="Switch between light and dark mode"><span aria-hidden="true">☀️</span><span aria-hidden="true">🌙</span></label>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <div class="hero">
+      <!-- EDIT: availability status (or delete this line) -->
+      <span class="status">Open to new roles</span>
+      <!-- EDIT: your headline -->
+      <h1>I enjoy figuring out what works, why, and how to make it better.</h1>
+      <!-- EDIT: one or two sentences about what you do -->
+      <p class="lede">Senior product manager with eight years in fintech and marketplaces. I find the work that matters most and the smallest way to ship it.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#projects">See what I’ve shipped</a>
+        <!-- EDIT: RESUME BUTTON. Change "your-resume.pdf" below to the path or web address of your resume PDF. Examples:
+             href="resume.pdf" (the PDF is in the same folder as this page), href="files/Maya-Okafor-Resume.pdf" (inside a folder),
+             or href="https://yoursite.com/resume.pdf" (a full link). It opens in a new tab. You can also change the button text, "Resume". -->
+        <a class="cta resume" href="your-resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ME ================= -->
+    <section id="about">
+      <div class="head"><h2>About me</h2></div>
+      <div class="about">
+        <div class="side">
+          <!-- EDIT (optional): the camera is a drawing. Your photo shows on its screen (see the EDIT note inside the camera below).
+               As the visitor scrolls here, the lens flashes warm (current Chrome, Edge and Safari; other browsers skip it). -->
+          <div class="dispenser">
+          <div class="camera" aria-hidden="true">
+            <!-- EDIT (optional): the camera is a drawing made of shapes. You can change the printed words ("Canon", "G7X", the lens text) in the <text> lines below. -->
+            <svg viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <defs>
+                <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46484d"/><stop offset=".06" stop-color="#2c2d31"/><stop offset=".5" stop-color="#18191c"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient>
+                <linearGradient id="gEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".1" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d2f34"/><stop offset=".5" stop-color="#111214"/><stop offset="1" stop-color="#1b1c1f"/></linearGradient>
+                <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#43454a"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient>
+                <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d5f65"/><stop offset=".2" stop-color="#e9eaec"/><stop offset=".5" stop-color="#9a9ca2"/><stop offset=".8" stop-color="#dfe0e3"/><stop offset="1" stop-color="#55575c"/></linearGradient>
+                <linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset=".45" stop-color="#8e9096"/><stop offset=".6" stop-color="#d9dadd"/><stop offset="1" stop-color="#6b6d73"/></linearGradient>
+                <linearGradient id="gBarrel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3b40"/><stop offset=".5" stop-color="#141517"/><stop offset="1" stop-color="#050506"/></linearGradient>
+                <radialGradient id="gGlass" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#030409"/><stop offset=".35" stop-color="#0d1736"/><stop offset=".62" stop-color="#050710"/><stop offset=".8" stop-color="#1b3a8a"/><stop offset=".92" stop-color="#0a2f4a"/><stop offset="1" stop-color="#030305"/></radialGradient>
+                <pattern id="pGrip" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#131416"/><circle cx="1.5" cy="1.5" r=".75" fill="#2d2e32"/></pattern>
+                <pattern id="pKnurl" width="3" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10" fill="#7d7f85"/><rect width="1.2" height="10" fill="#f0f1f3"/></pattern>
+                <clipPath id="cBody"><rect x="6" y="150" width="288" height="152" rx="14"/></clipPath>
+                <filter id="fBlur"><feGaussianBlur stdDeviation="2.4"/></filter>
+                <filter id="fSoft"><feGaussianBlur stdDeviation=".8"/></filter>
+                <path id="pTop" d="M75,258 a41,41 0 1,1 82,0"/>
+                <path id="pBot" d="M71,258 a45,45 0 0,0 90,0"/>
+              </defs>
+
+              <!-- flipped-up screen that shows your photo -->
+              <rect x="82" y="2" width="214" height="152" rx="4" fill="#0b0c0e"/>
+              <rect x="82" y="2" width="214" height="152" rx="4" fill="url(#gScreen)"/>
+              <defs><clipPath id="cScreen"><rect x="87" y="7" width="202" height="142" rx="2"/></clipPath></defs>
+              <!-- EDIT: THE PHOTO ON THE CAMERA SCREEN. The picture below is a SAMPLE so you can see how a photo will look here (it is stored in the one very long line that starts with <image href="data:image/webp;base64,...).
+                   TO USE YOUR OWN PHOTO: replace everything between the quotation marks after href= on that line with your photo's file name, for example href="my-photo.jpg"
+                   (keep the photo file in the same folder as this page). Use a landscape photo, roughly 3 wide by 2 tall (for example 1200 x 800 pixels). -->
+              <image href="data:image/webp;base64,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" x="87" y="7" width="202" height="142" preserveAspectRatio="xMidYMid slice" clip-path="url(#cScreen)"/>
+              <path d="M98 8 L196 8 L126 150 L98 150Z" fill="#fff" opacity=".08"/>
+              <rect x="289" y="2" width="7" height="152" rx="2" fill="url(#gRim)"/>
+              <rect x="82" y="2" width="214" height="2" rx="1" fill="#fff" opacity=".28"/>
+
+              <!-- top controls: mode dial and control dial -->
+              <rect x="22" y="132" width="46" height="21" rx="3" fill="url(#pKnurl)"/>
+              <rect x="22" y="132" width="46" height="21" rx="3" fill="url(#gMetal)" opacity=".55"/>
+              <rect x="22" y="132" width="46" height="3" rx="1.5" fill="#fff" opacity=".5"/>
+              <rect x="76" y="139" width="34" height="14" rx="3" fill="url(#gChrome)"/>
+              <rect x="80" y="135" width="26" height="7" rx="3.5" fill="#1d1e21"/>
+              <rect x="80" y="135" width="26" height="2" rx="1" fill="#fff" opacity=".3"/>
+
+              <!-- body with rubber grip -->
+              <g clip-path="url(#cBody)">
+                <rect x="6" y="150" width="288" height="152" fill="url(#gBody)"/>
+                <rect x="6" y="150" width="288" height="32" fill="#fff" opacity=".05"/>
+                <rect x="6" y="182" width="288" height="2" fill="#000" opacity=".55"/>
+                <rect x="6" y="184" width="62" height="118" fill="url(#pGrip)"/>
+                <rect x="66" y="184" width="3" height="118" fill="#000" opacity=".5"/>
+                <rect x="6" y="150" width="288" height="152" fill="url(#gSheen)"/>
+                <rect x="272" y="212" width="16" height="74" rx="3" fill="#0d0e10" stroke="#2a2b2f"/>
+              </g>
+              <rect x="6.5" y="150.5" width="287" height="151" rx="14" fill="none" stroke="url(#gEdge)"/>
+              <rect x="0" y="190" width="10" height="18" rx="3" fill="url(#gChrome)"/><rect x="290" y="190" width="10" height="18" rx="3" fill="url(#gChrome)"/>
+              <circle cx="258" cy="288" r="9" fill="#16171a" stroke="#44464b" stroke-width="1.2" stroke-dasharray="1.4 1.4"/>
+
+              <!-- EDIT (optional): words printed on the camera -->
+              <text x="20" y="173" font-family="Arial,Helvetica,sans-serif" font-style="italic" font-weight="700" font-size="16" fill="#eceef1" letter-spacing="-.4">Canon</text>
+              <text x="232" y="228" font-family="Arial,Helvetica,sans-serif" font-style="italic" font-weight="700" font-size="17" fill="#eceef1">G7X</text>
+              <circle cx="100" cy="170" r="4" fill="#0b0c0e"/><circle cx="99" cy="169" r="1.2" fill="#fff" opacity=".3"/>
+
+              <!-- lens: outer ring, ridged control ring, extended barrel with printed text, coated glass -->
+              <circle cx="136" cy="246" r="76" fill="#000" opacity=".5" filter="url(#fBlur)"/>
+              <circle cx="132" cy="240" r="76" fill="#0c0d0f"/>
+              <circle cx="132" cy="240" r="68" fill="none" stroke="#2c2d31" stroke-width="9" stroke-dasharray="1.5 1.5"/>
+              <path d="M70 212 A70 70 0 0 1 150 172" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="132" cy="240" r="58" fill="#0f1012"/>
+              <circle cx="116" cy="258" r="53" fill="#050506" opacity=".6" filter="url(#fBlur)"/>
+              <circle cx="116" cy="258" r="52" fill="url(#gBarrel)"/>
+              <circle cx="116" cy="258" r="50.5" fill="none" stroke="#85878e" stroke-width="1"/>
+              <text font-family="Arial,Helvetica,sans-serif" font-size="4.2" fill="#d4d6db"><textPath href="#pTop" textLength="118" lengthAdjust="spacing">CANON ZOOM LENS 4.2x IS</textPath></text>
+              <text font-family="Arial,Helvetica,sans-serif" font-size="4.2" fill="#d4d6db"><textPath href="#pBot" textLength="104" lengthAdjust="spacing">8.8-36.8mm 1:1.8-2.8</textPath></text>
+              <circle cx="116" cy="258" r="37" fill="#08090b"/>
+              <circle cx="116" cy="258" r="29" fill="url(#gGlass)"/>
+              <circle cx="116" cy="258" r="29" fill="none" stroke="#8a8c92" stroke-width="1.2"/>
+              <circle cx="116" cy="258" r="19" fill="none" stroke="#2a3a78" stroke-opacity=".7"/>
+              <circle cx="116" cy="258" r="10" fill="#02030a"/>
+              <ellipse cx="105" cy="246" rx="9" ry="4.5" transform="rotate(-35 105 246)" fill="#fff" opacity=".75" filter="url(#fSoft)"/>
+              <ellipse cx="128" cy="270" rx="6" ry="3" transform="rotate(-35 128 270)" fill="#6ea8ff" opacity=".6" filter="url(#fSoft)"/>
+              <ellipse cx="125" cy="248" rx="3.5" ry="2" fill="#7fe7ff" opacity=".5" filter="url(#fSoft)"/>
+              <circle class="glow" cx="116" cy="258" r="64" fill="#ffd68c" filter="url(#fBlur)"/>
+            </svg>
+          </div>
+          </div>
+          <!-- EDIT: three quick facts about you (where you're based, the work you're open to, and how you like to work) -->
+          <ul class="stickers">
+            <li>📍 Based in Philly</li>
+            <li>💼 Full time, part time, contract</li>
+            <li>🏢 On-site, Hybrid, Remote</li>
+          </ul>
+        </div>
+        <div class="story">
+          <!-- EDIT: your story, two short paragraphs -->
+          <p>Hi, I’m Maya. I started my career in customer support, answering the same five questions about forty times a day. It was the best product training I ever got: I learned that most problems are really clarity problems, and that the loudest request is rarely the real need.</p>
+          <p>Now I lead teams of designers and engineers from the first customer call to launch day, and the nervous dashboard refreshing that follows. I like short briefs, honest trade-offs, and metrics a whole team can explain without a slide.</p>
+          <div class="off">
+            <h3>Off the clock</h3>
+            <!-- EDIT: your hobbies, one per <li>. Add or remove lines freely. -->
+            <ul>
+              <li>✏️ Collecting stationery I don’t need</li>
+              <li>📺 Rewatching Suits</li>
+              <li>✍️ Blogging on Medium</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS =================
+         EDIT: each <article class="proj"> is one project. Copy a whole
+         <article>…</article> block to add another (the first three get colored
+         side panels), or delete one to remove it. -->
+    <section id="projects">
+      <div class="head"><h2>Projects</h2><p>Launches, what changed, and what I’d do again.</p></div>
+
+      <!-- ===== PROJECT 1 of 6. TO HIDE THIS PROJECT: add the word hidden inside the opening tag just below, so it reads <article class="proj" hidden>. Delete the word hidden to show it again. (Please do not wrap a whole project in a comment to hide it: each project has its own notes inside it, and one comment cannot sit inside another, so that would break the page below it.) ===== -->
+      <article class="proj">
+        <!-- EDIT: headline result (big number) and what it measures -->
+        <aside><b>−23%</b><span>checkout abandonment in 90 days</span></aside>
+        <div class="body">
+          <!-- EDIT: project title, company, your role, team size -->
+          <h3>Checkout redesign</h3>
+          <p class="role">Brightcart · Lead PM · team of 9</p>
+          <div class="cols">
+            <!-- EDIT: the problem, what you did, and the result -->
+            <div><h4>The problem</h4><p>Nearly one in three shoppers left at payment, and support tickets pointed at confusing shipping costs.</p></div>
+            <div><h4>What I did</h4><p>Ran a teardown of 40 sessions, moved fees up front, and cut the form from nine fields to five.</p></div>
+            <div><h4>The result</h4><p>Abandonment fell 23% and payment tickets dropped by half within a quarter.</p></div>
+          </div>
+          <!-- EDIT: skill tags -->
+          <!-- ===== TO REMOVE THIS IMAGE CAROUSEL (1 of 6): delete everything from this comment down to and including the comment that says "END OF CAROUSEL 1". That is the whole carousel. Your project text and tags stay. Also remove the carousel styles (see the note above the "project image carousels" CSS near the top of the page). ===== -->
+          <!-- EDIT: IMAGE CAROUSEL for this project. It plays on its own (each image shows for 4 seconds; to change that, see the "EDIT: HOW LONG EACH IMAGE SHOWS" note in the CSS near the top of the page); hovering pauses it, and clicking a dot or arrow lets the visitor take over.
+               YOUR PICTURES: put them in a folder called images, next to this page. Each slide below already points to its file, for example url('images/project-1-image-1.jpg') in the style attribute.
+               Save your pictures with those names (or change the file name inside url(...)). Any size works: every picture is cropped to the same 16:9 shape automatically, so all projects look consistent.
+               Add a short description of each picture between the quotes after aria-label= (it helps screen readers). Until a picture exists, a striped placeholder shows.
+               This carousel is set up for 3 images. If this project has no images, delete this whole <div class="car n3"> block. -->
+          <div class="car n3">
+            <input class="cr auto" type="radio" name="c1" id="c1-0" aria-label="Play images automatically" checked>
+            <input class="cr s1" type="radio" name="c1" id="c1-1" aria-label="Image 1 of 3">
+            <input class="cr s2" type="radio" name="c1" id="c1-2" aria-label="Image 2 of 3">
+            <input class="cr s3" type="radio" name="c1" id="c1-3" aria-label="Image 3 of 3">
+            <div class="viewport"><div class="track">
+              <figure class="slide"><div class="ph">Project image 1<div class="pic" role="img" aria-label="" style="background-image:url('images/project-1-image-1.jpg')"></div></div><figcaption>Image 1</figcaption><label class="prev" for="c1-3" aria-label="Previous image">&#8249;</label><label class="next" for="c1-2" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 2<div class="pic" role="img" aria-label="" style="background-image:url('images/project-1-image-2.jpg')"></div></div><figcaption>Image 2</figcaption><label class="prev" for="c1-1" aria-label="Previous image">&#8249;</label><label class="next" for="c1-3" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 3<div class="pic" role="img" aria-label="" style="background-image:url('images/project-1-image-3.jpg')"></div></div><figcaption>Image 3</figcaption><label class="prev" for="c1-2" aria-label="Previous image">&#8249;</label><label class="next" for="c1-1" aria-label="Next image">&#8250;</label></figure>
+            </div></div>
+            <div class="dots"><label class="d" for="c1-1" aria-label="Show image 1"></label><label class="d" for="c1-2" aria-label="Show image 2"></label><label class="d" for="c1-3" aria-label="Show image 3"></label></div>
+          </div>
+          <!-- END OF CAROUSEL 1 -->
+          <ul class="tags"><li>Research</li><li>A/B testing</li><li>Payments</li></ul>
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 2 of 6. TO HIDE THIS PROJECT: add the word hidden inside the opening tag just below, so it reads <article class="proj" hidden>. Delete the word hidden to show it again. (Please do not wrap a whole project in a comment to hide it: each project has its own notes inside it, and one comment cannot sit inside another, so that would break the page below it.) ===== -->
+      <article class="proj">
+        <aside><b>+31%</b><span>new users reaching their first win</span></aside>
+        <div class="body">
+          <h3>First-win onboarding</h3>
+          <p class="role">Ledgerly · Product manager · team of 6</p>
+          <div class="cols">
+            <div><h4>The problem</h4><p>New users signed up, saw an empty dashboard, and never returned.</p></div>
+            <div><h4>What I did</h4><p>Defined the “first win” with data, then rebuilt the first session around reaching it in under three minutes.</p></div>
+            <div><h4>The result</h4><p>Activation rose 31% and week-four retention climbed by seven points.</p></div>
+          </div>
+          <!-- ===== TO REMOVE THIS IMAGE CAROUSEL (2 of 6): delete everything from this comment down to and including the comment that says "END OF CAROUSEL 2". That is the whole carousel. Your project text and tags stay. Also remove the carousel styles (see the note above the "project image carousels" CSS near the top of the page). ===== -->
+          <!-- EDIT: image carousel for this project (plays automatically). Pictures: put them in the images folder as project-2-image-1.jpg, project-2-image-2.jpg and project-2-image-3.jpg (or change the file names inside url(...)). Any size works; they are cropped to the same shape. Add a description after aria-label=, or delete this whole <div class="car n3"> block if there are no images. -->
+          <div class="car n3">
+            <input class="cr auto" type="radio" name="c2" id="c2-0" aria-label="Play images automatically" checked>
+            <input class="cr s1" type="radio" name="c2" id="c2-1" aria-label="Image 1 of 3">
+            <input class="cr s2" type="radio" name="c2" id="c2-2" aria-label="Image 2 of 3">
+            <input class="cr s3" type="radio" name="c2" id="c2-3" aria-label="Image 3 of 3">
+            <div class="viewport"><div class="track">
+              <figure class="slide"><div class="ph">Project image 1<div class="pic" role="img" aria-label="" style="background-image:url('images/project-2-image-1.jpg')"></div></div><figcaption>Image 1</figcaption><label class="prev" for="c2-3" aria-label="Previous image">&#8249;</label><label class="next" for="c2-2" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 2<div class="pic" role="img" aria-label="" style="background-image:url('images/project-2-image-2.jpg')"></div></div><figcaption>Image 2</figcaption><label class="prev" for="c2-1" aria-label="Previous image">&#8249;</label><label class="next" for="c2-3" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 3<div class="pic" role="img" aria-label="" style="background-image:url('images/project-2-image-3.jpg')"></div></div><figcaption>Image 3</figcaption><label class="prev" for="c2-2" aria-label="Previous image">&#8249;</label><label class="next" for="c2-1" aria-label="Next image">&#8250;</label></figure>
+            </div></div>
+            <div class="dots"><label class="d" for="c2-1" aria-label="Show image 1"></label><label class="d" for="c2-2" aria-label="Show image 2"></label><label class="d" for="c2-3" aria-label="Show image 3"></label></div>
+          </div>
+          <!-- END OF CAROUSEL 2 -->
+          <ul class="tags"><li>Activation</li><li>Analytics</li><li>Lifecycle</li></ul>
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 3 of 6. TO HIDE THIS PROJECT: add the word hidden inside the opening tag just below, so it reads <article class="proj" hidden>. Delete the word hidden to show it again. (Please do not wrap a whole project in a comment to hide it: each project has its own notes inside it, and one comment cannot sit inside another, so that would break the page below it.) ===== -->
+      <article class="proj">
+        <aside><b>$2.4M</b><span>added annual recurring revenue</span></aside>
+        <div class="body">
+          <h3>Pricing and packaging reset</h3>
+          <p class="role">Parcelhop · Senior PM · cross-functional squad of 12</p>
+          <div class="cols">
+            <div><h4>The problem</h4><p>Five confusing plans meant sales discounted heavily and customers rarely upgraded.</p></div>
+            <div><h4>What I did</h4><p>Interviewed 30 customers, simplified to three plans, and grandfathered existing accounts with a clear path forward.</p></div>
+            <div><h4>The result</h4><p>Upgrades doubled and average deal size grew 18% with no rise in churn.</p></div>
+          </div>
+          <!-- ===== TO REMOVE THIS IMAGE CAROUSEL (3 of 6): delete everything from this comment down to and including the comment that says "END OF CAROUSEL 3". That is the whole carousel. Your project text and tags stay. Also remove the carousel styles (see the note above the "project image carousels" CSS near the top of the page). ===== -->
+          <!-- EDIT: image carousel for this project (plays automatically). Pictures: put them in the images folder as project-3-image-1.jpg, project-3-image-2.jpg and project-3-image-3.jpg (or change the file names inside url(...)). Any size works; they are cropped to the same shape. Add a description after aria-label=, or delete this whole <div class="car n3"> block if there are no images. -->
+          <div class="car n3">
+            <input class="cr auto" type="radio" name="c3" id="c3-0" aria-label="Play images automatically" checked>
+            <input class="cr s1" type="radio" name="c3" id="c3-1" aria-label="Image 1 of 3">
+            <input class="cr s2" type="radio" name="c3" id="c3-2" aria-label="Image 2 of 3">
+            <input class="cr s3" type="radio" name="c3" id="c3-3" aria-label="Image 3 of 3">
+            <div class="viewport"><div class="track">
+              <figure class="slide"><div class="ph">Project image 1<div class="pic" role="img" aria-label="" style="background-image:url('images/project-3-image-1.jpg')"></div></div><figcaption>Image 1</figcaption><label class="prev" for="c3-3" aria-label="Previous image">&#8249;</label><label class="next" for="c3-2" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 2<div class="pic" role="img" aria-label="" style="background-image:url('images/project-3-image-2.jpg')"></div></div><figcaption>Image 2</figcaption><label class="prev" for="c3-1" aria-label="Previous image">&#8249;</label><label class="next" for="c3-3" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 3<div class="pic" role="img" aria-label="" style="background-image:url('images/project-3-image-3.jpg')"></div></div><figcaption>Image 3</figcaption><label class="prev" for="c3-2" aria-label="Previous image">&#8249;</label><label class="next" for="c3-1" aria-label="Next image">&#8250;</label></figure>
+            </div></div>
+            <div class="dots"><label class="d" for="c3-1" aria-label="Show image 1"></label><label class="d" for="c3-2" aria-label="Show image 2"></label><label class="d" for="c3-3" aria-label="Show image 3"></label></div>
+          </div>
+          <!-- END OF CAROUSEL 3 -->
+          <ul class="tags"><li>Pricing</li><li>Strategy</li><li>Go-to-market</li></ul>
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 4 of 6. TO HIDE THIS PROJECT: add the word hidden inside the opening tag just below, so it reads <article class="proj" hidden>. Delete the word hidden to show it again. (Please do not wrap a whole project in a comment to hide it: each project has its own notes inside it, and one comment cannot sit inside another, so that would break the page below it.) ===== -->
+      <!-- EXAMPLE: A PROJECT WITHOUT STATS. Use this version when you don't have numbers for a project. Every other part
+           (problem, what I did, result, skill tags, images) stays exactly the same.
+           OPTION A (shown here): keep the colored side panel, but put a short word and a short line in it instead of a number.
+                                  Edit the <b class="word"> text and the <span> text below.
+           OPTION B: no side panel at all. Delete the whole <aside>...</aside> line and add the word "noaside" to the article's class,
+                     so it reads <article class="proj noaside">.
+           To remove this example project, delete everything from this comment down to its closing </article>. -->
+      <article class="proj">
+        <aside><b class="word">Launched</b><span>Partner API now live for customers</span></aside>
+        <div class="body">
+          <h3>Partner API launch</h3>
+          <p class="role">Parcelhop · Product manager · team of 7</p>
+          <div class="cols">
+            <div><h4>The problem</h4><p>Large customers wanted to connect their own tools, and every request turned into a one-off project for engineering.</p></div>
+            <div><h4>What I did</h4><p>Interviewed eight partners, defined a small and stable set of endpoints, and wrote the docs and sandbox with the team.</p></div>
+            <div><h4>The result</h4><p>The API launched on schedule, customers began connecting on their own, and the one-off integration requests stopped landing on the team.</p></div>
+          </div>
+          <!-- ===== TO REMOVE THIS IMAGE CAROUSEL (4 of 6): delete everything from this comment down to and including the comment that says "END OF CAROUSEL 4". That is the whole carousel. Your project text and tags stay. Also remove the carousel styles (see the note above the "project image carousels" CSS near the top of the page). ===== -->
+          <!-- EDIT: image carousel for this project (plays automatically). Pictures: put them in the images folder as project-4-image-1.jpg, project-4-image-2.jpg and project-4-image-3.jpg (or change the file names inside url(...)). Any size works; they are cropped to the same shape. Add a description after aria-label=, or delete this whole <div class="car n3"> block if there are no images. -->
+          <div class="car n3">
+            <input class="cr auto" type="radio" name="c4" id="c4-0" aria-label="Play images automatically" checked>
+            <input class="cr s1" type="radio" name="c4" id="c4-1" aria-label="Image 1 of 3">
+            <input class="cr s2" type="radio" name="c4" id="c4-2" aria-label="Image 2 of 3">
+            <input class="cr s3" type="radio" name="c4" id="c4-3" aria-label="Image 3 of 3">
+            <div class="viewport"><div class="track">
+              <figure class="slide"><div class="ph">Project image 1<div class="pic" role="img" aria-label="" style="background-image:url('images/project-4-image-1.jpg')"></div></div><figcaption>Image 1</figcaption><label class="prev" for="c4-3" aria-label="Previous image">&#8249;</label><label class="next" for="c4-2" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 2<div class="pic" role="img" aria-label="" style="background-image:url('images/project-4-image-2.jpg')"></div></div><figcaption>Image 2</figcaption><label class="prev" for="c4-1" aria-label="Previous image">&#8249;</label><label class="next" for="c4-3" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 3<div class="pic" role="img" aria-label="" style="background-image:url('images/project-4-image-3.jpg')"></div></div><figcaption>Image 3</figcaption><label class="prev" for="c4-2" aria-label="Previous image">&#8249;</label><label class="next" for="c4-1" aria-label="Next image">&#8250;</label></figure>
+            </div></div>
+            <div class="dots"><label class="d" for="c4-1" aria-label="Show image 1"></label><label class="d" for="c4-2" aria-label="Show image 2"></label><label class="d" for="c4-3" aria-label="Show image 3"></label></div>
+          </div>
+          <!-- END OF CAROUSEL 4 -->
+          <ul class="tags"><li>API</li><li>Platform</li><li>Developer experience</li></ul>
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 5 of 6. TO HIDE THIS PROJECT: add the word hidden inside the opening tag just below, so it reads <article class="proj" hidden>. Delete the word hidden to show it again. (Please do not wrap a whole project in a comment to hide it: each project has its own notes inside it, and one comment cannot sit inside another, so that would break the page below it.) ===== -->
+      <article class="proj">
+        <aside><b>+12%</b><span>conversion from search results</span></aside>
+        <div class="body">
+          <h3>Smart search relaunch</h3>
+          <p class="role">Brightcart · Product manager · team of 8</p>
+          <div class="cols">
+            <div><h4>The problem</h4><p>Shoppers who used search bought far less often than browsers, and empty “no results” pages were common.</p></div>
+            <div><h4>What I did</h4><p>Audited the top 500 searches, worked with data science on synonyms and typo handling, and redesigned the results page.</p></div>
+            <div><h4>The result</h4><p>Empty searches dropped sharply and conversion from search rose 12% within two months.</p></div>
+          </div>
+          <!-- ===== TO REMOVE THIS IMAGE CAROUSEL (5 of 6): delete everything from this comment down to and including the comment that says "END OF CAROUSEL 5". That is the whole carousel. Your project text and tags stay. Also remove the carousel styles (see the note above the "project image carousels" CSS near the top of the page). ===== -->
+          <!-- EDIT: image carousel for this project (plays automatically). Pictures: put them in the images folder as project-5-image-1.jpg, project-5-image-2.jpg and project-5-image-3.jpg (or change the file names inside url(...)). Any size works; they are cropped to the same shape. Add a description after aria-label=, or delete this whole <div class="car n3"> block if there are no images. -->
+          <div class="car n3">
+            <input class="cr auto" type="radio" name="c5" id="c5-0" aria-label="Play images automatically" checked>
+            <input class="cr s1" type="radio" name="c5" id="c5-1" aria-label="Image 1 of 3">
+            <input class="cr s2" type="radio" name="c5" id="c5-2" aria-label="Image 2 of 3">
+            <input class="cr s3" type="radio" name="c5" id="c5-3" aria-label="Image 3 of 3">
+            <div class="viewport"><div class="track">
+              <figure class="slide"><div class="ph">Project image 1<div class="pic" role="img" aria-label="" style="background-image:url('images/project-5-image-1.jpg')"></div></div><figcaption>Image 1</figcaption><label class="prev" for="c5-3" aria-label="Previous image">&#8249;</label><label class="next" for="c5-2" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 2<div class="pic" role="img" aria-label="" style="background-image:url('images/project-5-image-2.jpg')"></div></div><figcaption>Image 2</figcaption><label class="prev" for="c5-1" aria-label="Previous image">&#8249;</label><label class="next" for="c5-3" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 3<div class="pic" role="img" aria-label="" style="background-image:url('images/project-5-image-3.jpg')"></div></div><figcaption>Image 3</figcaption><label class="prev" for="c5-2" aria-label="Previous image">&#8249;</label><label class="next" for="c5-1" aria-label="Next image">&#8250;</label></figure>
+            </div></div>
+            <div class="dots"><label class="d" for="c5-1" aria-label="Show image 1"></label><label class="d" for="c5-2" aria-label="Show image 2"></label><label class="d" for="c5-3" aria-label="Show image 3"></label></div>
+          </div>
+          <!-- END OF CAROUSEL 5 -->
+          <ul class="tags"><li>Search</li><li>Experimentation</li><li>Data</li></ul>
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 6 of 6. TO HIDE THIS PROJECT: add the word hidden inside the opening tag just below, so it reads <article class="proj" hidden>. Delete the word hidden to show it again. (Please do not wrap a whole project in a comment to hide it: each project has its own notes inside it, and one comment cannot sit inside another, so that would break the page below it.) ===== -->
+      <article class="proj">
+        <aside><b>4.7★</b><span>average store rating at launch</span></aside>
+        <div class="body">
+          <h3>Mobile app launch</h3>
+          <p class="role">Ledgerly · Lead PM · team of 10</p>
+          <div class="cols">
+            <div><h4>The problem</h4><p>Customers kept asking for a mobile app, but the first prototype tried to copy the whole desktop product.</p></div>
+            <div><h4>What I did</h4><p>Focused the first release on the three things people do most on the go, and ran a four-week beta with 200 customers.</p></div>
+            <div><h4>The result</h4><p>The app launched with a 4.7-star rating and became how a third of customers check their accounts each week.</p></div>
+          </div>
+          <!-- ===== TO REMOVE THIS IMAGE CAROUSEL (6 of 6): delete everything from this comment down to and including the comment that says "END OF CAROUSEL 6". That is the whole carousel. Your project text and tags stay. Also remove the carousel styles (see the note above the "project image carousels" CSS near the top of the page). ===== -->
+          <!-- EDIT: image carousel for this project (plays automatically). Pictures: put them in the images folder as project-6-image-1.jpg, project-6-image-2.jpg and project-6-image-3.jpg (or change the file names inside url(...)). Any size works; they are cropped to the same shape. Add a description after aria-label=, or delete this whole <div class="car n3"> block if there are no images. -->
+          <div class="car n3">
+            <input class="cr auto" type="radio" name="c6" id="c6-0" aria-label="Play images automatically" checked>
+            <input class="cr s1" type="radio" name="c6" id="c6-1" aria-label="Image 1 of 3">
+            <input class="cr s2" type="radio" name="c6" id="c6-2" aria-label="Image 2 of 3">
+            <input class="cr s3" type="radio" name="c6" id="c6-3" aria-label="Image 3 of 3">
+            <div class="viewport"><div class="track">
+              <figure class="slide"><div class="ph">Project image 1<div class="pic" role="img" aria-label="" style="background-image:url('images/project-6-image-1.jpg')"></div></div><figcaption>Image 1</figcaption><label class="prev" for="c6-3" aria-label="Previous image">&#8249;</label><label class="next" for="c6-2" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 2<div class="pic" role="img" aria-label="" style="background-image:url('images/project-6-image-2.jpg')"></div></div><figcaption>Image 2</figcaption><label class="prev" for="c6-1" aria-label="Previous image">&#8249;</label><label class="next" for="c6-3" aria-label="Next image">&#8250;</label></figure>
+              <figure class="slide"><div class="ph">Project image 3<div class="pic" role="img" aria-label="" style="background-image:url('images/project-6-image-3.jpg')"></div></div><figcaption>Image 3</figcaption><label class="prev" for="c6-2" aria-label="Previous image">&#8249;</label><label class="next" for="c6-1" aria-label="Next image">&#8250;</label></figure>
+            </div></div>
+            <div class="dots"><label class="d" for="c6-1" aria-label="Show image 1"></label><label class="d" for="c6-2" aria-label="Show image 2"></label><label class="d" for="c6-3" aria-label="Show image 3"></label></div>
+          </div>
+          <!-- END OF CAROUSEL 6 -->
+          <ul class="tags"><li>Mobile</li><li>Beta program</li><li>Launch</li></ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= RECOMMENDATIONS =================
+         EDIT: each <figure class="note …"> is one recommendation.
+         The second class word (mgr, team, stake, mentor) decides which filter pill
+         shows it. To rename a pill, change its label text below; to add a new
+         pill, ask for help since it needs a matching radio button and CSS rule. -->
+    <section id="kind-words">
+      <!-- EDIT: section heading and intro line -->
+      <div class="head"><h2>What the people I’ve built with say</h2><p>Managers, teammates, stakeholders and mentors on what it’s like to build alongside me. Pick a group to filter.</p></div>
+
+      <input class="filter" type="radio" name="f" id="f-all" checked aria-label="All">
+      <input class="filter" type="radio" name="f" id="f-mgr" aria-label="Manager">
+      <input class="filter" type="radio" name="f" id="f-team" aria-label="Teammate">
+      <input class="filter" type="radio" name="f" id="f-stake" aria-label="Stakeholders">
+      <input class="filter" type="radio" name="f" id="f-mentor" aria-label="Mentor">
+
+      <div class="pills">
+        <label for="f-all">All</label>
+        <label for="f-mgr">Manager</label>
+        <label for="f-team">Teammate</label>
+        <label for="f-stake">Stakeholders</label>
+        <label for="f-mentor">Mentor</label>
+      </div>
+
+      <div class="wall">
+        <!-- EDIT: each recommendation is one card. Put the quote in <p> paragraphs inside the <blockquote> (quotation marks are added for you), then the person's name and their title/company.
+             LONG RECOMMENDATION? Just add more <p> paragraphs. Every card stays the same height, and long text scrolls inside its card. Single-paragraph quotes are shown larger and centered.
+             To make all the cards taller or shorter, change --card-h:340px in the ".wall" rule in the CSS. -->
+        <figure class="note team">
+          <blockquote><p>I’ve worked with a lot of product managers, and Maya is the one I would choose again. She turns a messy pile of opinions into a plan everyone believes in. When priorities collided, she sat down with each of us and found what actually mattered.</p><p>Her specs are short, clear, and honest about what we don’t know yet. I always understood what we were building and why. She also protected the team from last-minute scope changes without ever making it feel like a fight.</p><p>She is the reason the checkout project shipped on time. I would jump at the chance to build with her again.</p></blockquote>
+          <figcaption><span><b>Daniel Reyes</b>Engineering Manager, Brightcart</span></figcaption>
+        </figure>
+        <figure class="note stake">
+          <blockquote><p>Our pricing project could have been a mess. Maya kept sales, finance, and customers in the same room and made it simple.</p></blockquote>
+          <figcaption><span><b>Tom Albrecht</b>VP Sales, Parcelhop</span></figcaption>
+        </figure>
+        <figure class="note mentor">
+          <blockquote><p>I’ve mentored Maya since her first year as a product manager. What stands out is how she handles feedback: she listens, asks one good question, and comes back a week later having already acted on it.</p><p>She has a rare mix of curiosity and discipline. She will dig into the data, then sit with a customer for an hour to understand what the numbers can’t tell her. Teams trust her because she is always clear about her reasoning.</p><p>Watching her grow into a leader has been one of the highlights of my career.</p></blockquote>
+          <figcaption><span><b>Lena Fischer</b>Chief Product Officer, Ledgerly</span></figcaption>
+        </figure>
+        <figure class="note team">
+          <blockquote><p>Her specs are short and clear. I always knew what to build, and why it mattered.</p></blockquote>
+          <figcaption><span><b>Aisha Khan</b>Staff Engineer, Parcelhop</span></figcaption>
+        </figure>
+        <figure class="note team">
+          <blockquote><p>Maya protects design time and brings real customer clips to every critique. Rare and wonderful.</p></blockquote>
+          <figcaption><span><b>Jonas Weber</b>Senior Designer, Brightcart</span></figcaption>
+        </figure>
+        <figure class="note mgr">
+          <blockquote><p>I trust Maya with our biggest bets. She makes hard calls early and explains them well, even when the answer is no.</p><p>Her updates are short and honest, and I never had to chase her for a status. She flags risks before they become surprises, which let us fix problems while they were still small.</p><p>She raises the bar for everyone around her, and she does it with kindness.</p></blockquote>
+          <figcaption><span><b>Marcus Bell</b>VP Product, Brightcart</span></figcaption>
+        </figure>
+        <figure class="note mgr">
+          <blockquote><p>Maya manages up as well as she leads her team. I never had to ask her for a status update.</p></blockquote>
+          <figcaption><span><b>Elena Torres</b>Director of Product, Ledgerly</span></figcaption>
+        </figure>
+        <figure class="note mentor">
+          <blockquote><p>I coached Maya for two years. She turns every piece of feedback into a plan, then follows through.</p></blockquote>
+          <figcaption><span><b>Kenji Watanabe</b>Advisor and former CPO</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= AROUND THE INTERNET =================
+         EDIT: this section shows 2 Medium articles. For each <a class="post"> card, change: the href (the article's web address, copied from Medium),
+         the title, the one-line summary, and the "5 min read" text. The little browser bar at the top of each card also shows the address (the <span> inside <div class="chrome">): change it to match the link.
+         ARTICLE IMAGE OR GIF: replace <span>Add article image or GIF</span> with <img src="your-image.gif" alt="Describe the image">.
+         A normal image or an animated GIF both work; landscape (about 16:9) looks best.
+         TO HIDE ONE ARTICLE: add the word hidden to its opening tag, like <a class="post" hidden href="...">. Delete the word to show it again.
+         TO HIDE THE WHOLE SECTION: add the word hidden to <section id="internet">. -->
+    <section id="internet">
+      <div class="head stack">
+        <!-- EDIT: this heading types itself out as the visitor scrolls here, and the | cursor keeps blinking at the end. Keep the words and the emoji together inside the <span>. -->
+        <h2 class="typed"><span class="typed-text">Around the internet 👩‍💻</span><i class="caret" aria-hidden="true"></i></h2>
+      </div>
+      <!-- EDIT: THE DESKTOP SCENE. The sticky note holds the line under the heading; change its words (and the little "psst" line) here.
+           The two article windows are in the next block. -->
+      <div class="desk">
+        <aside class="sticky">
+          <p>all things ux &amp; product from female in tech trying to land her next full time gig, one article and a couple gifs at a time ;)</p>
+          <span class="psst">psst… open the windows ↘</span>
+        </aside>
+      <div class="posts">
+        <!-- ARTICLE 1 -->
+        <a class="post" href="https://medium.com/@your-name/your-first-article" target="_blank" rel="noopener">
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>medium.com/@your-name/your-first-article</span></div>
+          <div class="thumb"><span>Add article image or GIF</span></div>
+          <div class="post-body">
+            <p class="meta">Medium · 5 min read</p>
+            <h3>What shipping a checkout redesign taught me about trust</h3>
+            <p>Small details, like showing shipping costs early, did more for conversion than any big redesign.</p>
+            <span class="more">Read on Medium ↗</span>
+          </div>
+        </a>
+        <!-- ARTICLE 2 -->
+        <a class="post" href="https://medium.com/@your-name/your-second-article" target="_blank" rel="noopener">
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>medium.com/@your-name/your-second-article</span></div>
+          <div class="thumb"><span>Add article image or GIF</span></div>
+          <div class="post-body">
+            <p class="meta">Medium · 4 min read</p>
+            <h3>Five questions I ask in every customer interview</h3>
+            <p>A short list that keeps conversations honest and turns vague feedback into something a team can act on.</p>
+            <span class="more">Read on Medium ↗</span>
+          </div>
+        </a>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="end">
+      <div class="end-top">
+        <div>
+          <!-- EDIT: the line at the top of the footer -->
+          <h2 class="end-head">You made it to the bottom. We should probably work together.</h2>
+          <!-- EDIT: the smaller line under it -->
+          <p class="end-sub">I’m always up for a conversation about products, teams, or a good coffee spot.</p>
+        </div>
+        <div class="links">
+          <!-- EDIT: replace maya@example.com with your email address (keep "mailto:").
+               Clicking opens the visitor's default email app with your address in the To field.
+               The subject line after "?subject=" is optional; spaces are written as %20. -->
+          <a class="btn mail" href="mailto:maya@example.com?subject=Hello%20Maya">Send me an email</a>
+          <!-- EDIT: replace the href with your LinkedIn profile URL -->
+          <a class="btn soc" href="https://www.linkedin.com/in/your-name" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.86 2.66 4.86 6.1V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.59V21h-4V9.75Z"/></svg>
+            LinkedIn
+          </a>
+          <!-- EDIT: replace the href with your Medium profile URL -->
+          <a class="btn soc" href="https://medium.com/@your-name" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="7.2" cy="12" rx="5.2" ry="5.6"/><ellipse cx="16.4" cy="12" rx="2.8" ry="5.2"/><ellipse cx="21.2" cy="12" rx="1" ry="4.6"/></svg>
+            Medium
+          </a>
+        </div>
+      </div>
+      <!-- EDIT: the slim timeline strip (Now, Next, Later). Change the words, or delete this whole <ol> to remove the strip. -->
+      <ol class="roadmap">
+        <li class="rm-now"><b>Now</b> Reading</li>
+        <li class="rm-next"><b>Next</b> Say hi</li>
+        <li class="rm-later"><b>Later</b> Work together</li>
+      </ol>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
